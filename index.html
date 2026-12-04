@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Real Estate | Find Your Dream Property</title>
+<meta name="description" content="Explore houses, apartments, plots and commercial properties for sale and rent with Ali Real Estate.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#243044;background:#f6f7f9}
+header{background:#102b46;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:#e8bd70}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#e8bd70}
+.hero{min-height:450px;background:linear-gradient(#071b2b99,#071b2b99),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;align-items:center;padding:60px 8%;color:white}
+.hero-content{max-width:650px}
+.hero h1{font-size:45px;margin-bottom:18px}
+.hero p{font-size:17px;line-height:1.7;margin-bottom:25px}
+.btn{display:inline-block;background:#d8ad62;color:#102b46;padding:13px 24px;text-decoration:none;border-radius:5px;font-weight:bold;border:0;cursor:pointer}
+.btn:hover{background:#f0cf94}
+.search{background:white;padding:25px;margin:-35px auto 45px;max-width:900px;border-radius:10px;box-shadow:0 5px 20px #0001;position:relative}
+.search h2{margin-bottom:15px;color:#102b46}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+input,select{padding:13px;border:1px solid #ddd;border-radius:5px;flex:1;min-width:140px}
+section{padding:55px 7%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:30px;color:#102b46;margin-bottom:10px}
+.section-title p{color:#687386}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:23px}
+.card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 4px 15px #00000012}
+.card img{width:100%;height:195px;object-fit:cover}
+.card-content{padding:18px}
+.card h3{color:#102b46;margin-bottom:10px}
+.price{color:#bd8b37;font-size:20px;font-weight:bold;margin:12px 0}
+.card p{color:#687386;line-height:1.6;font-size:14px}
+.tag{display:inline-block;background:#e9f1f6;color:#102b46;padding:5px 10px;border-radius:4px;font-size:12px}
+.details{margin:12px 0;color:#596779;font-size:13px}
+.card .btn{width:100%;text-align:center}
+.info{background:white;border-radius:9px;padding:25px;line-height:1.8}
+.info h3{color:#102b46;margin:12px 0}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.contact{background:#102b46;color:white;text-align:center}
+.contact h2{font-size:30px;margin-bottom:15px}
+.contact p{line-height:1.8;margin-bottom:20px}
+footer{background:#091d30;color:#dce4eb;text-align:center;padding:25px;line-height:2}
+footer a{color:#e8bd70;text-decoration:none;margin:0 8px}
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#20b85a;color:white;text-decoration:none;padding:14px 18px;border-radius:30px;font-weight:bold;box-shadow:0 3px 12px #0003;z-index:10}
+@media(max-width:600px){
+.hero h1{font-size:32px}
+header{justify-content:center}
+nav{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ALI REAL ESTATE</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#buy">Buy</a>
+<a href="#rent">Rent</a>
+<a href="#about">About</a>
+<a href="#guide">Property Guide</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<h1>Find Your Dream Property</h1>
+<p>Discover beautiful homes, modern apartments and valuable properties. Your journey to the perfect property starts with Ali Real Estate.</p>
+<a href="#buy" class="btn">Explore Properties</a>
+</div>
+</div>
+
+<div class="search">
+<h2>Find Your Property</h2>
+<div class="search-row">
+<input type="text" id="searchInput" placeholder="Search by city or property...">
+<select id="typeFilter">
+<option value="all">All Properties</option>
+<option value="sale">For Sale</option>
+<option value="rent">For Rent</option>
+</select>
+<button class="btn" onclick="searchProperties()">Search</button>
+</div>
+</div>
+
+<section id="buy">
+<div class="section-title">
+<h2>Properties For Sale</h2>
+<p>Explore homes and properties available for purchase.</p>
+</div>
+<div class="cards" id="saleCards">
+
+<div class="card" data-type="sale" data-search="islamabad luxury house">
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Modern luxury house">
+<div class="card-content">
+<span class="tag">For Sale</span>
+<h3>Luxury Family House</h3>
+<div class="price">PKR 2.5 Crore</div>
+<p>Beautiful modern home with a spacious interior and elegant architecture.</p>
+<div class="details">📍 Islamabad | 5 Bedrooms</div>
+<a class="btn" href="#contact">Enquire Now</a>
+</div></div>
+
+<div class="card" data-type="sale" data-search="lahore modern house">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Modern house">
+<div class="card-content">
+<span class="tag">For Sale</span>
+<h3>Modern Family Home</h3>
+<div class="price">PKR 1.8 Crore</div>
+<p>Stylish house with attractive design and comfortable living spaces.</p>
+<div class="details">📍 Lahore | 4 Bedrooms</div>
+<a class="btn" href="#contact">Enquire Now</a>
+</div></div>
+
+<div class="card" data-type="sale" data-search="karachi apartment flat">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80" alt="Luxury apartment">
+<div class="card-content">
+<span class="tag">For Sale</span>
+<h3>Luxury Apartment</h3>
+<div class="price">PKR 85 Lac</div>
+<p>Comfortable apartment with a contemporary interior design.</p>
+<div class="details">📍 Karachi | 3 Bedrooms</div>
+<a class="btn" href="#contact">Enquire Now</a>
+</div></div>
+
+</div>
+</section>
+
+<section id="rent" style="background:#edf1f5">
+<div class="section-title">
+<h2>Properties For Rent</h2>
+<p>Find a comfortable place to call home.</p>
+</div>
+<div class="cards">
+
+<div class="card" data-type="rent" data-search="islamabad apartment rent">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Apartment interior">
+<div class="card-content">
+<span class="tag">For Rent</span>
+<h3>Modern Apartment</h3>
+<div class="price">PKR 65,000 / Month</div>
+<p>Beautiful apartment with a welcoming living area.</p>
+<div class="details">📍 Islamabad | 2 Bedrooms</div>
+<a class="btn" href="#contact">Enquire Now</a>
+</div></div>
+
+<div class="card" data-type="rent" data-search="lahore family house rent">
+<img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=800&q=80" alt="Family house">
+<div class="card-content">
+<span class="tag">For Rent</span>
+<h3>Family House</h3>
+<div class="price">PKR 90,000 / Month</div>
+<p>Spacious home suitable for comfortable family living.</p>
+<div class="details">📍 Lahore | 3 Bedrooms</div>
+<a class="btn" href="#contact">Enquire Now</a>
+</div></div>
+
+<div class="card" data-type="rent" data-search="karachi luxury flat rent">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" alt="Luxury flat">
+<div class="card-content">
+<span class="tag">For Rent</span>
+<h3>Luxury Flat</h3>
+<div class="price">PKR 50,000 / Month</div>
+<p>Elegant apartment with modern furnishings and design.</p>
+<div class="details">📍 Karachi | 2 Bedrooms</div>
+<a class="btn" href="#contact">Enquire Now</a>
+</div></div>
+
+</div>
+</section>
+
+<section id="about">
+<div class="section-title">
+<h2>About Ali Real Estate</h2>
+<p>Your property journey matters to us.</p>
+</div>
+<div class="info">
+<h3>Who We Are</h3>
+<p>Ali Real Estate is a property information and listing website designed to help people explore houses, apartments, plots and commercial properties.</p>
+<h3>Our Mission</h3>
+<p>Our mission is to make property searching simple, convenient and informative. We aim to connect property seekers with suitable opportunities.</p>
+<h3>Why Explore With Us?</h3>
+<p>Easy property browsing, helpful information, clear listing details and direct enquiry options.</p>
+</div>
+</section>
+
+<section id="guide" style="background:#edf1f5">
+<div class="section-title">
+<h2>Useful Property Guide</h2>
+<p>Helpful information before making a property decision.</p>
+</div>
+<div class="info-grid">
+<div class="info">
+<h3>🏠 Buying a Property</h3>
+<p>Check property ownership documents, location, market value and building condition before purchasing.</p>
+</div>
+<div class="info">
+<h3>🔑 Renting a Property</h3>
+<p>Review the rental agreement, monthly rent, security deposit and maintenance responsibilities.</p>
+</div>
+<div class="info">
+<h3>📄 Property Documents</h3>
+<p>Verify ownership records, approved building plans and relevant legal documents with qualified professionals.</p>
+</div>
+<div class="info">
+<h3>📍 Choosing a Location</h3>
+<p>Consider nearby schools, hospitals, markets, roads and public transport before choosing a property.</p>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact Ali Real Estate</h2>
+<p>Looking for a house, apartment or commercial property?<br>Contact us for property enquiries and more information.</p>
+<a class="btn" href="https://wa.me/923001234567?text=Hello%20Ali%20Real%20Estate%2C%20I%20am%20interested%20in%20a%20property." target="_blank">Contact on WhatsApp</a>
+</section>
+
+<footer>
+<h3>ALI REAL ESTATE</h3>
+<p>Find Your Dream Property With Confidence.</p>
+<p>
+<a href="#home">Home</a>
+<a href="#buy">Buy</a>
+<a href="#rent">Rent</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</p>
+<p>© 2026 Ali Real Estate. All rights reserved.</p>
+<p>Property images are illustrative. Listing prices and availability are sample information, not verified offers.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/923001234567" target="_blank">WhatsApp</a>
+
+<script>
+function searchProperties(){
+ const query=document.getElementById('searchInput').value.toLowerCase();
+ const type=document.getElementById('typeFilter').value;
+ const cards=document.querySelectorAll('.card[data-type]');
+ let found=0;
+ cards.forEach(card=>{
+  const matchesText=card.dataset.search.includes(query);
+  const matchesType=type==='all'||card.dataset.type===type;
+  const show=matchesText&&matchesType;
+  card.style.display=show?'block':'none';
+  if(show)found++;
+ });
+ if(found===0)alert('No matching properties found. Try another search.');
+}
+</script>
+
+</body>
+</html>
